@@ -1,2 +1,11 @@
 allowBuilds:
   esbuild: false
+
+# Security overrides for transitive dependencies whose patched release is outside
+# the range their parent allows: neither a direct bump nor lock file maintenance
+# can reach it. Each selector only matches vulnerable versions, so an entry turns
+# into a no-op once the parent catches up and can then be removed.
+overrides:
+  # astro, astro-icon > svgo@4 > css-select@^6 > css-what@^7, domutils@^3
+  css-what@<8.1.0: ^8.1.0
+  domutils@<4.1.0: ^4.1.0
